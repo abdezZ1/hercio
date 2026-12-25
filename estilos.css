@@ -1,0 +1,129 @@
+/* Los mismos colores y la misma letra que la app: negro, blanco y grises. El naranja es solo del logo. */
+@font-face { font-family: Archivo; src: url(archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap }
+:root {
+  color-scheme: dark;
+  --panel: #121212; --alto: #1e1e1e; --linea: rgb(255 255 255 / .13); --suave: #a3a3a3;
+  --margen: clamp(1.25rem, 5vw, 5.5rem); --aire: clamp(5.5rem, 12vw, 11rem);
+}
+* { box-sizing: border-box; margin: 0 }
+html { scroll-behavior: smooth; scroll-padding-top: 2rem; -webkit-text-size-adjust: 100% }
+body { background: #000; color: #fff; font: 400 1.0625rem/1.55 Archivo, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; padding-bottom: 7rem }
+h1, h2, h3 { line-height: 1.02; letter-spacing: -.035em; font-weight: 760; text-wrap: balance }
+h1 { font-size: clamp(3.1rem, 7.6vw, 7.25rem); line-height: .94 }
+h2 { font-size: clamp(2.3rem, 4.6vw, 4.25rem) }
+h3 { font-size: clamp(1.45rem, 2.2vw, 2rem); letter-spacing: -.025em; line-height: 1.12 }
+p { text-wrap: pretty }
+a { color: inherit }
+img, svg { display: block }
+img { max-width: 100%; height: auto }
+button { font: inherit; color: inherit; cursor: pointer }
+b { font-weight: 650 }
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px }
+::selection { background: #fff; color: #000 }
+[hidden] { display: none !important }
+.margen { padding-inline: var(--margen) }
+.saltar { position: absolute; left: 1rem; top: -4rem; z-index: 9; background: #fff; color: #000; padding: .7rem 1rem; border-radius: 99px }
+.saltar:focus { top: 1rem }
+
+.boton { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; border: 0; border-radius: 99px; background: #fff; color: #000; font-weight: 700; font-size: 1.125rem; min-height: 3.75rem; padding: 0 1.9rem; text-decoration: none; white-space: nowrap; transition: background .15s, scale .15s }
+.boton:hover { background: #dcdcdc }
+.boton:active { scale: .97 }
+.boton svg { width: 1.4rem; height: 1.4rem; flex: none }
+
+.arriba { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.6rem }
+.nombre { font-stretch: 125%; font-weight: 800; font-size: 1.65rem; letter-spacing: -.03em; line-height: 1; text-decoration: none }
+nav { display: flex; gap: clamp(1rem, 2.4vw, 2.25rem) }
+nav a { text-decoration: none; color: var(--suave); font-weight: 600; font-size: 1rem; padding-block: .4rem; transition: color .15s }
+nav a:hover { color: #fff }
+
+.onda { width: 100%; height: clamp(8.5rem, 19vw, 17.5rem); padding-left: var(--margen); overflow: hidden }
+.ciclos { fill: none; stroke: var(--alto); stroke-width: 64 }
+.lema { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(19rem, 1fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: end; padding-block: clamp(2rem, 4vw, 3.5rem) clamp(2.75rem, 5vw, 4.5rem) }
+.bajar p:first-child { font-size: 1.1875rem; margin-bottom: 1.75rem; max-width: 30rem }
+.dato { color: var(--suave); font-size: .9375rem; margin-top: 1rem; max-width: 26rem }
+.foto-grande img { border-radius: clamp(8px, 1.4vw, 20px); border: 1px solid var(--linea); width: 100% }
+
+.instalar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 3rem clamp(2rem, 6vw, 6rem); padding-top: var(--aire) }
+.titular { position: sticky; top: 2.5rem; align-self: start }
+.titular p { color: var(--suave); margin-top: 1.25rem; max-width: 22rem }
+ol { list-style: none; padding: 0; counter-reset: paso }
+ol li { counter-increment: paso; display: grid; grid-template-columns: clamp(3.5rem, 8vw, 7rem) minmax(0, 1fr); border-top: 1px solid var(--linea); padding-block: 2rem 2.75rem }
+ol li::before { content: counter(paso); grid-row: span 3; font-size: clamp(2.6rem, 5vw, 4.5rem); font-weight: 760; line-height: .85; letter-spacing: -.05em }
+ol li > * { grid-column: 2 }
+ol li p { color: #cfcfcf; margin-top: .75rem; max-width: 38rem }
+ol li p b { color: #fff }
+.archivo { color: #fff; font-weight: 650; overflow-wrap: anywhere }
+summary { cursor: pointer; font-weight: 650 }
+ol details { margin-top: 1.25rem; max-width: 40rem }
+ol summary { text-decoration: underline; text-decoration-color: var(--linea); text-underline-offset: .3em }
+ol summary:hover { text-decoration-color: currentColor }
+.codigo { display: flex; align-items: center; gap: .75rem; background: var(--panel); border-radius: 10px; padding: .5rem .5rem .5rem 1rem; margin-top: .75rem }
+.codigo code { flex: 1; min-width: 0; font: 500 .875rem/1.5 ui-monospace, 'Cascadia Mono', Consolas, monospace; overflow-wrap: anywhere }
+.codigo button { flex: none; background: var(--alto); border: 0; border-radius: 99px; font-weight: 650; font-size: .9375rem; min-height: 2.5rem; padding: 0 1.1rem }
+.codigo button:hover { background: #2c2c2c }
+
+.dentro { padding-top: var(--aire) }
+.visor { display: grid; grid-template-columns: minmax(17rem, 22rem) minmax(0, 1fr); gap: .75rem; margin-top: clamp(2rem, 4vw, 3.25rem); align-items: stretch }
+.lista { background: var(--panel); border-radius: 16px; padding: .6rem; display: grid; align-content: start; gap: .25rem }
+.lista button { display: flex; gap: .9rem; text-align: left; background: none; border: 0; border-radius: 10px; padding: .85rem; transition: background .15s }
+.lista button:hover, .lista [aria-selected=true] { background: var(--alto) }
+.lista i { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 6px; background: var(--alto); display: grid; place-items: center; transition: background .15s, color .15s }
+.lista [aria-selected=true] i { background: #fff; color: #000 }
+.lista i svg { width: 1.35rem; height: 1.35rem }
+.lista b, .lista small { display: block }
+.lista b { line-height: 1.3; margin-top: .1rem }
+.lista small { color: var(--suave); font-size: .9375rem; line-height: 1.4; margin-top: .2rem }
+.vista img { border-radius: 16px; border: 1px solid var(--linea); width: 100%; transition: opacity .18s }
+.vista img.cambia { opacity: 0 }
+
+.movil { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; margin-top: var(--aire); background: var(--panel); overflow: hidden }
+.movil p { color: #cfcfcf; margin-top: 1.4rem; max-width: 32rem }
+.movil p b { color: #fff }
+.movil > div:first-child { padding-block: 4rem }
+.telefonos { display: flex; gap: 1.25rem; justify-content: end; align-self: end; height: clamp(22rem, 38vw, 34rem); padding-top: 3.5rem }
+.telefonos img { width: clamp(9.5rem, 17vw, 16rem); align-self: start; border-radius: 24px; border: 1px solid var(--linea) }
+.telefonos img + img { margin-top: 3.5rem }
+
+.dudas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); padding-top: var(--aire) }
+.dudas details { border-top: 1px solid var(--linea) }
+.dudas details:last-child { border-bottom: 1px solid var(--linea) }
+.dudas summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: 1.25rem; letter-spacing: -.015em; padding-block: 1.25rem }
+.dudas summary::-webkit-details-marker { display: none }
+.dudas summary::after { content: ''; flex: none; width: .65rem; height: .65rem; border: solid; border-width: 0 2.5px 2.5px 0; rotate: 45deg; translate: -.25rem -.15rem; transition: rotate .2s, translate .2s }
+.dudas [open] summary::after { rotate: 225deg; translate: -.25rem .15rem }
+.dudas details p { color: #cfcfcf; padding-bottom: 1.6rem; max-width: 40rem }
+
+footer { padding-top: var(--aire); color: var(--suave); font-size: .9375rem; display: grid; gap: .6rem }
+footer p { max-width: 62rem }
+
+.barra { position: fixed; z-index: 5; inset: auto .75rem calc(.75rem + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 1rem; background: #141414; border: 1px solid rgb(255 255 255 / .1); border-radius: 16px; padding: .75rem .8rem .75rem 1.35rem; translate: 0 calc(100% + 2rem); transition: translate .32s cubic-bezier(.2, .8, .2, 1) }
+.barra.sale { translate: 0 }
+.barra > svg { height: 2.1rem; flex: none }
+.barra p { flex: 1; min-width: 0; line-height: 1.3 }
+.barra p span { display: block; color: var(--suave); font-size: .9375rem }
+.barra .boton { min-height: 3rem; font-size: 1rem; padding: 0 1.4rem }
+
+@media (width < 60rem) {
+  .lema, .instalar, .dudas, .movil { grid-template-columns: minmax(0, 1fr) }
+  .titular { position: static }
+  .visor { grid-template-columns: minmax(0, 1fr) }
+  .vista { order: -1 }
+  .movil > div:first-child { padding-bottom: 0 }
+  .telefonos { justify-content: start; padding-top: 1rem; height: 24rem }
+}
+@media (width < 34rem) {
+  nav a:not(:first-child) { display: none }
+  .boton { width: 100%; padding-inline: 1.25rem }
+  .barra { padding-left: 1rem; gap: .8rem }
+  .barra .boton { width: auto; padding-inline: 1.1rem }
+  .foto-grande { padding-right: 0; overflow: hidden }
+  .foto-grande img { width: 210%; max-width: none }
+  .codigo { flex-direction: column; align-items: stretch; padding: .85rem 1rem 1rem }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ciclos { animation: avanza 1.3s cubic-bezier(.3, .7, .2, 1) backwards }
+  @keyframes avanza { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0) } }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } *, ::before, ::after { transition: none !important } }
+
+#instalar, #dentro, #dudas { scroll-margin-top: calc(3.5rem - var(--aire)) }
